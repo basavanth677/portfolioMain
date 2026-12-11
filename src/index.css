@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aubergine: #25243B;
+  --color-aubergine-light: #31304D;
+  --color-aubergine-deep: #1B1A2D;
+  --color-ice: #E8EAF0;
+  --color-ice-soft: #F6F7FA;
+  --color-marigold: #E6A83B;
+  --color-marigold-hover: #D49529;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #E6A83B;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resume-print-sheet,
+  #resume-print-sheet * {
+    visibility: visible;
+  }
+  #resume-print-sheet {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 1.5rem;
+    box-shadow: none;
+    border: none;
+  }
+}
